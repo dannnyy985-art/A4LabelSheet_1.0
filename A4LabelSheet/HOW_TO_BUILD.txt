@@ -1,0 +1,43 @@
+GET THE APP ON YOUR PHONE (no Android Studio, no setup on your computer)
+GitHub builds the APK for you in the cloud, for free. You only need a browser.
+
+A. ONE-TIME BUILD (about 10 minutes, on a PC or laptop)
+ 1. Unzip this folder on your computer.
+    (On Mac the .github folder is hidden: in Finder press Cmd+Shift+. to show it.)
+ 2. Go to github.com and sign in (or create a free account).
+ 3. Click the "+" at the top right > "New repository".
+    Name: label-sheet. Private is fine. Click "Create repository".
+ 4. On the next page click the link "uploading an existing file".
+ 5. Open the unzipped folder, select EVERYTHING inside it (app, .github, build.gradle,
+    settings.gradle, gradle.properties, README.md ...) and drag it into the GitHub page.
+    Wait for the upload to finish, then click "Commit changes".
+ 6. Click the "Actions" tab. A run called "Build APK" starts by itself.
+    Wait 3 to 6 minutes until it shows a green tick.
+    - If nothing started: Actions > "Build APK" > "Run workflow".
+    - If the Actions tab shows no workflow, the .github folder was not uploaded.
+      Fix: "Add file" > "Create new file", type the name
+      .github/workflows/build-apk.yml  and paste the contents of that file from the
+      unzipped folder, then "Commit changes".
+    - If the run shows a red cross: open it, copy the red error text and send it to Claude.
+
+B. INSTALL ON YOUR PHONE
+ 1. On your phone open: github.com/YOUR-USERNAME/label-sheet/releases
+    (sign in if asked, because the repository is private)
+ 2. Under "A4 Label Sheet (latest)" tap A4-Label-Sheet.apk to download it.
+ 3. Open the downloaded file and tap Install.
+    - If Android asks, allow "Install unknown apps" for your browser.
+    - If Play Protect warns about an unrecognised app, choose "Install anyway".
+      This is normal: the app is not from the Play Store.
+ 4. Open "A4 Label Sheet" from your app list.
+
+C. USING THE APP
+ Add PDFs > choose Label only > pick labels per sheet > Save A4 PDF.
+ A "Save as" screen opens: pick Downloads (or any folder) and tap Save.
+ The PDF then opens so you can print or share it.
+ Print at 100% / Actual size.
+
+UPDATING LATER: upload the new files to the same repository (Add file > Upload files).
+A new APK is built automatically and replaces the old one on the Releases page.
+IMPORTANT: uninstall the old "A4 Label Sheet" app from your phone first, then install the
+new APK. Every GitHub build is signed with a new key, so Android refuses to install it
+on top of the old one ("App not installed").
