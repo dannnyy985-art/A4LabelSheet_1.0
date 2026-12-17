@@ -1,0 +1,43 @@
+
+name: Build APK
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Build APK
+        run: gradle -p A4LabelSheet assembleDebug --no-daemon
+
+      - name: Publish APK
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cp A4LabelSheet/app/build/outputs/apk/debug/app-debug.apk A4-Label-Sheet.apk
+          gh release delete latest --yes --cleanup-tag || true
+          gh release create latest A4-Label-Sheet.apk \
+            --title "A4 Label Sheet (latest)" \
+            --notes "Download and install the APK." \
+            --target "$GITHUB_SHA"
